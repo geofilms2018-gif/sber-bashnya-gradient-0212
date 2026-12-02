@@ -1,8 +1,16 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Башня — градиент</title>
-<style>:root{color-scheme:dark}body{margin:0;background:#0b0b0b;color:#eee;font:15px/1.4 -apple-system,system-ui,sans-serif;padding:16px}h1{font-size:20px;margin:0 0 4px}p{margin:0 0 16px;color:#aaa}.row{display:flex;gap:16px;flex-wrap:wrap}figure{margin:0}video{width:266px;max-width:100%;background:#000;display:block}figcaption{font-size:13px;color:#bbb;margin-top:6px}</style></head><body>
-<h1>Башня — вариант с градиентом (черновик v4)</h1><p>532×880, 30 с · градиент и белый текст/точки с падения кольца (14,6 с), пульс зелёный, кольцо металл, шум начала и конца зелёный · v4: фон цельный, яркость как Лужники; у кольца и надписей сияние мягко тише (как Октябрь)</p>
+<style>:root{color-scheme:dark}body{margin:0;background:#0b0b0b;color:#eee;font:15px/1.4 -apple-system,system-ui,sans-serif;padding:16px}h1{font-size:20px;margin:0 0 4px}p{margin:0 0 16px;color:#aaa}.row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}figure{margin:0}video{background:#000;display:block;max-width:100%}.m{width:960px}.s{width:266px}figcaption{font-size:13px;color:#bbb;margin-top:6px}button{background:#222;color:#eee;border:1px solid #444;padding:6px 12px;border-radius:6px;margin:0 0 12px}</style></head><body>
+<h1>Башня — вариант с градиентом (черновик v5)</h1><p>532×880, 30 с · градиент и белый текст/точки с падения кольца (14,6 с), пульс зелёный, кольцо металл, шипящий шум начала и конца зелёный · фон цельный, яркость как Лужники; у кольца и надписей сияние мягко тише (как Октябрь) · v5: в финале сияние не гаснет — зелёные точки ложатся поверх него</p>
+<button id="b">▶ Синхронно с начала</button>
 <div class="row">
-<figure><video src="Bashnya_532x880_30s_grad_v4_1.mp4" controls loop muted playsinline autoplay></video><figcaption>_1 · без изменения яркости</figcaption></figure>
-<figure><video src="Bashnya_532x880_30s_grad_v4_2.mp4" controls loop muted playsinline></video><figcaption>_2 · подъём из нуля 5 с</figcaption></figure>
-<figure><video src="Bashnya_532x880_30s_grad_v4_3.mp4" controls loop muted playsinline></video><figcaption>_3 · спад в ноль 5 с</figcaption></figure>
-</div></body></html>
+<figure><video class="m" id="mk" src="Bashnya_grad_v5_maket.mp4" muted loop playsinline controls></video><figcaption>макет на башне (ствол + экраны 1:1)</figcaption></figure>
+<figure><video class="s" id="v1" src="Bashnya_532x880_30s_grad_v5_1.mp4" muted loop playsinline controls></video><figcaption>_1 · без изменения яркости</figcaption></figure>
+</div><div class="row" style="margin-top:16px">
+<figure><video class="s" src="Bashnya_532x880_30s_grad_v5_2.mp4" controls loop muted playsinline></video><figcaption>_2 · подъём из нуля 5 с</figcaption></figure>
+<figure><video class="s" src="Bashnya_532x880_30s_grad_v5_3.mp4" controls loop muted playsinline></video><figcaption>_3 · спад в ноль 5 с</figcaption></figure>
+</div>
+<script>const a=document.getElementById('mk'),b=document.getElementById('v1');
+function go(){[a,b].forEach(v=>{v.currentTime=0;v.play()})}document.getElementById('b').onclick=go;
+setInterval(()=>{if(!a.paused&&!b.paused&&Math.abs(a.currentTime-b.currentTime)>0.1)b.currentTime=a.currentTime},1000);
+Promise.all([a,b].map(v=>new Promise(r=>v.readyState>2?r():v.addEventListener('canplay',r,{once:true})))).then(go);</script>
+</body></html>
